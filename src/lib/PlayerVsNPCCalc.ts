@@ -173,6 +173,7 @@ export default class PlayerVsNPCCalc extends BaseCalc {
         'Abyssal dagger',
         'Saradomin sword',
         'Arkan blade',
+        'Ripper claws',
       ]) || this.isWearingGodsword()) {
         defenceStyle = 'slash';
       } else if (this.wearing(['Arclight', 'Emberlight', 'Dragon sword'])) {
