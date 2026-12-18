@@ -327,7 +327,7 @@ export default class PlayerVsNPCCalc extends BaseCalc {
     if (this.opts.usingSpecialAttack) {
       if (this.isWearingGodsword()) {
         attackRoll = this.trackFactor(DetailKey.PLAYER_ACCURACY_SPEC, attackRoll, [2, 1]);
-      } else if (this.isWearingFang() || this.wearing('Arkan blade') || this.wearing('Granite hammer')) {
+      } else if (this.isWearingFang() || this.wearing(['Arkan blade', 'Granite hammer', 'Ripper claws'])) {
         attackRoll = this.trackFactor(DetailKey.PLAYER_ACCURACY_SPEC, attackRoll, [3, 2]);
       } else if (this.wearing(['Elder maul', 'Dragon mace', 'Dragon sword', 'Dragon scimitar', 'Abyssal whip'])) {
         attackRoll = this.trackFactor(DetailKey.PLAYER_ACCURACY_SPEC, attackRoll, [5, 4]);
@@ -560,6 +560,10 @@ export default class PlayerVsNPCCalc extends BaseCalc {
 
     if (this.monster.version?.includes('Glyphic Attenuation')) {
       maxHit = this.trackFactor(DetailKey.MAX_HIT_GLYPHIC, maxHit, this.getGlyphicAttenuationFactor());
+    }
+
+    if (this.wearing('Ripper claws') && this.monster.inputs.monsterCurrentHp <= 50) {
+      minHit = 3;
     }
 
     return [minHit, maxHit];
@@ -1408,6 +1412,10 @@ export default class PlayerVsNPCCalc extends BaseCalc {
         ret = this.monster.attributes.includes(MonsterAttribute.DEMON) ? 5 : 1;
       } else if (this.wearing('Arkan blade') && !this.isImmuneToNormalBurns()) {
         ret = 10 * this.getHitChance();
+      } else if (this.wearing('Ripper claws')) {
+        const acc = this.getHitChance();
+        const bleedChance = 1 - (1 - acc) ** 2;
+        ret = this.getBleedDamage() * bleedChance;
       }
     }
 
@@ -1426,6 +1434,10 @@ export default class PlayerVsNPCCalc extends BaseCalc {
       this.track(DetailKey.DOT_EXPECTED, ret);
     }
     return ret;
+  }
+
+  private getBleedDamage(): number {
+    return 9 + 3 * this.player.buffs.additionalBleedTicks;
   }
 
   private isMaggotKingBurnApplicable(): boolean {
@@ -1488,6 +1500,8 @@ export default class PlayerVsNPCCalc extends BaseCalc {
         ret = this.monster.attributes.includes(MonsterAttribute.DEMON) ? 5 : 1;
       } else if (this.wearing('Arkan blade') && !this.isImmuneToNormalBurns()) {
         ret = 10;
+      } else if (this.wearing('Ripper claws')) {
+        ret = this.getBleedDamage();
       }
     }
 
@@ -2507,10 +2521,12 @@ export default class PlayerVsNPCCalc extends BaseCalc {
     hpHitDists[this.monster.skills.hp] = playerDist;
     if (recalcDistOnHp) {
       const baseDist = this.getDistribution();
-      const delayProvider = this.getWeaponDelayProvider();
       for (let hp = 0; hp <= this.monster.skills.hp; hp++) {
-        const hpDist = this.subCalcAtHp(hp, hpSubCalcs).getDistribution();
-        hpHitDists[hp] = hpDist === baseDist ? playerDist : hpDist.zipped.withProbabilisticDelays(delayProvider);
+        const hpCalc = this.subCalcAtHp(hp, hpSubCalcs);
+        const hpDist = hpCalc.getDistribution();
+        hpHitDists[hp] = hpDist === baseDist
+          ? playerDist
+          : hpDist.zipped.withProbabilisticDelays(hpCalc.getWeaponDelayProvider());
       }
     }
 
@@ -2585,7 +2601,13 @@ export default class PlayerVsNPCCalc extends BaseCalc {
 
     let subCalc = cachedSubCalcs.get(key);
     if (!subCalc) {
-      subCalc = this.noInitSubCalc(this.player, monster);
+      const player = this.wearing('Ripper claws')
+        ? {
+          ...this.player,
+          attackSpeed: calculateAttackSpeed(this.player, monster),
+        }
+        : this.player;
+      subCalc = this.noInitSubCalc(player, monster);
       cachedSubCalcs.set(key, subCalc);
     }
 
@@ -2604,6 +2626,9 @@ export default class PlayerVsNPCCalc extends BaseCalc {
     }
     if (this.wearing('Keris partisan of the sun') && TOMBS_OF_AMASCUT_MONSTER_IDS.includes(monster.id)) {
       parts.push(hp < Math.trunc(monster.skills.hp / 4) ? 1 : 0);
+    }
+    if (this.wearing('Ripper claws')) {
+      parts.push(hp <= 50 ? 1 : 0);
     }
     return parts.join(',');
   }
@@ -2634,6 +2659,9 @@ export default class PlayerVsNPCCalc extends BaseCalc {
       return true;
     }
     if (this.wearing('Keris partisan of the sun') && TOMBS_OF_AMASCUT_MONSTER_IDS.includes(monster.id)) {
+      return true;
+    }
+    if (this.wearing('Ripper claws') && this.monster.skills.hp > 50) {
       return true;
     }
 

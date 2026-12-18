@@ -22,6 +22,7 @@ import { PreferencesStore } from '@/state/PreferencesStore';
 import {
   fetchPlayerSkills, getCombatStylesForCategory, getDefaultCombatStyle, keys, PotionMap,
 } from '@/utils';
+import { CUSTOM_MONSTER_BASE } from '@/lib/Monsters';
 
 export type PlayerBuffs = Player['buffs'];
 
@@ -77,6 +78,7 @@ const createBuffs = (): PlayerBuffs => ({
   soulreaperStacks: 5,
   baAttackerLevel: 0,
   chinchompaDistance: 4, // 4 tiles is the optimal range for "medium fuse" (rapid), which is the default selected stance
+  additionalBleedTicks: 0,
   usingSunfireRunes: false,
   fragmentOfWind: false,
   fragmentOfWater: false,
@@ -111,12 +113,12 @@ export class PlayerStore implements Player {
    */
   manualBonuses: EquipmentBonuses | null = null;
 
-  readonly #monster: Pick<Monster, 'id'>;
+  readonly #monster: Pick<Monster, 'id' | 'inputs'>;
 
   readonly #preferences: Pick<PreferencesStore, 'manualMode'>;
 
   constructor(
-    monster: Pick<Monster, 'id'>,
+    monster: Pick<Monster, 'id' | 'inputs'>,
     preferences: Pick<PreferencesStore, 'manualMode'>,
     name: string,
     uuid: LoadoutId = uuidv7(),
@@ -327,7 +329,7 @@ export class PlayerStore implements Player {
   }
 }
 
-export const createEmptyPlayer = (name = 'Loadout 1'): Player => new PlayerStore({ id: -1 }, { manualMode: false }, name).snapshot;
+export const createEmptyPlayer = (name = 'Loadout 1'): Player => new PlayerStore(CUSTOM_MONSTER_BASE, { manualMode: false }, name).snapshot;
 
 export const PlayerContext = createContext<PlayerStore | null>(null);
 

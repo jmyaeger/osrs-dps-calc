@@ -253,7 +253,7 @@ export const getCanonicalEquipment = (inputEq: PlayerEquipment) => {
 /**
  * Calculates the player's attack speed using current stance and equipment.
  */
-export const calculateAttackSpeed = (player: Player, monster: Pick<Monster, 'id'>): number => {
+export const calculateAttackSpeed = (player: Player, monster: Pick<Monster, 'id' | 'inputs'>): number => {
   let attackSpeed = player.equipment.weapon?.speed || DEFAULT_ATTACK_SPEED;
 
   if (player.style.type === 'ranged' && player.style.stance === 'Rapid') {
@@ -279,10 +279,14 @@ export const calculateAttackSpeed = (player: Player, monster: Pick<Monster, 'id'
     }
   }
 
+  if (player.equipment.weapon?.name === 'Ripper claws' && monster.inputs.monsterCurrentHp <= 50) {
+    attackSpeed = 3;
+  }
+
   return Math.max(attackSpeed, 1);
 };
 
-export const calculateEquipmentBonusesFromGear = (player: Player, monster: Pick<Monster, 'id'>): EquipmentBonuses => {
+export const calculateEquipmentBonusesFromGear = (player: Player, monster: Pick<Monster, 'id' | 'inputs'>): EquipmentBonuses => {
   const totals: EquipmentBonuses = {
     bonuses: {
       str: 0,
@@ -454,6 +458,7 @@ export const WEAPON_SPEC_COSTS: { [canonicalName: string]: number } = {
   'Crimson kisten': 50,
   'Sunspear': 50,
   "Zorya's tome": 50,
+  'Ripper claws': 50,
 
   'Magic shortbow': 55,
   'Dark bow': 55,

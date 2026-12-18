@@ -127,6 +127,10 @@ export interface Player extends EquipmentStats {
      */
     chinchompaDistance: number;
     /**
+     * Number of ticks the target moves during a bleed, excluding ticks where bleed damage would already occur.
+     */
+    additionalBleedTicks: number;
+    /**
      * Whether the Kandarin Hard Diary has been completed, which provides 10% increase for the enchanted bolt spec to activate.
      * @see https://oldschool.runescape.wiki/w/Kandarin_Diary#Hard
      */

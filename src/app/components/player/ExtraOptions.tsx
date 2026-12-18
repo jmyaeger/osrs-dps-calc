@@ -6,6 +6,7 @@ import forinthry_surge from '@/public/img/misc/forinthry_surge.webp';
 import soulreaper_axe from '@/public/img/misc/soulreaper_axe.png';
 import ba_attacker from '@/public/img/misc/ba_attacker.webp';
 import chinchompa from '@/public/img/misc/chinchompa.png';
+import bleed_hitsplat from '@/public/img/Bleed_hitsplat.png';
 import BuffToggle from '@/app/components/player/buffs/BuffToggle';
 import BuffNumberInput from '@/app/components/player/buffs/BuffNumberInput';
 
@@ -59,6 +60,14 @@ const ExtraOptions: React.FC = () => (
         icon={<img src={chinchompa.src} className="inline-block h-fit" alt="" />}
         label="Chinchompa distance (tiles)"
         help="When using chinchompas, accuracy is modified based on distance to the target."
+      />
+      <BuffNumberInput
+        buff="additionalBleedTicks"
+        min={0}
+        max={12}
+        icon={<img src={bleed_hitsplat.src} className="inline-block h-fit" alt="" />}
+        label="Additional bleed ticks"
+        help="Number of ticks the target moves during the bleed, excluding ticks where bleed damage would already occur. Each additional tick deals 3 damage."
       />
     </div>
   </div>

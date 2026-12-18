@@ -394,6 +394,7 @@ export default class BaseCalc {
       'Sulphur blades',
       'Glacial temotli',
       'Earthbound tecpatl',
+      'Ripper claws',
     ]);
   }
 

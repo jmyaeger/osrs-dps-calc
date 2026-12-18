@@ -28,5 +28,35 @@
 			"ranged": 0
 		},
 		"isTwoHanded": false
+	},
+	{
+		"name": "Ripper claws",
+		"id": 9999,
+		"version": "",
+		"slot": "weapon",
+		"image": "White claws.png",
+		"speed": 5,
+		"category": "Claw",
+		"bonuses": {
+			"str": 22,
+			"ranged_str": 0,
+			"magic_str": 0,
+			"prayer": 0
+		},
+		"offensive": {
+			"stab": 38,
+			"slash": 48,
+			"crush": 0,
+			"magic": 0,
+			"ranged": 0
+		},
+		"defensive": {
+			"stab": 0,
+			"slash": 0,
+			"crush": 0,
+			"magic": 0,
+			"ranged": 0
+		},
+		"isTwoHanded": true
 	}
 ]
