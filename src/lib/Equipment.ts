@@ -168,6 +168,7 @@ const ammoForRangedWeapons: { [weapon: number]: number[] } = {
   33245: commonAmmoCategories().bow_t60, // Nature's recurve
   34681: [34684, 34690, 34696, 34702, 34708], // Ascension crossbows
   99995: commonAmmoCategories().cb_t61, // Zanik's modified crossbow
+  9990: [9989], // Broodoo sling
 };
 
 export enum AmmoApplicability {
@@ -459,6 +460,8 @@ export const WEAPON_SPEC_COSTS: { [canonicalName: string]: number } = {
   'Sunspear': 50,
   "Zorya's tome": 50,
   'Ripper claws': 50,
+  "Grimm's club": 50,
+  'Goblin testing spear #6': 50,
 
   'Magic shortbow': 55,
   'Dark bow': 55,

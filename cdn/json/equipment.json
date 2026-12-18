@@ -31434,6 +31434,36 @@
     "isTwoHanded": false
   },
   {
+    "name": "Broodoo pellets",
+    "id": 9989,
+    "version": "",
+    "slot": "ammo",
+    "image": "Broodoo pellets.png",
+    "speed": 0,
+    "category": "",
+    "bonuses": {
+      "str": 0,
+      "ranged_str": 48,
+      "magic_str": 0,
+      "prayer": 0
+    },
+    "offensive": {
+      "stab": 0,
+      "slash": 0,
+      "crush": 0,
+      "magic": 0,
+      "ranged": 0
+    },
+    "defensive": {
+      "stab": 0,
+      "slash": 0,
+      "crush": 0,
+      "magic": 0,
+      "ranged": 0
+    },
+    "isTwoHanded": false
+  },
+  {
     "name": "Broodoo shield (combat)",
     "id": 6277,
     "weight": 5.443,
@@ -32452,6 +32482,36 @@
       "slash": 10,
       "crush": 15,
       "magic": 5,
+      "ranged": 0
+    },
+    "isTwoHanded": false
+  },
+  {
+    "name": "Broodoo sling",
+    "id": 9990,
+    "version": "",
+    "slot": "weapon",
+    "image": "Broodoo sling.png",
+    "speed": 4,
+    "category": "Thrown",
+    "bonuses": {
+      "str": 0,
+      "ranged_str": 0,
+      "magic_str": 0,
+      "prayer": 0
+    },
+    "offensive": {
+      "stab": 0,
+      "slash": 0,
+      "crush": 0,
+      "magic": 0,
+      "ranged": 23
+    },
+    "defensive": {
+      "stab": 0,
+      "slash": 0,
+      "crush": 0,
+      "magic": 0,
       "ranged": 0
     },
     "isTwoHanded": false
@@ -68014,6 +68074,36 @@
     "isTwoHanded": true
   },
   {
+    "name": "Goblin testing spear #6",
+    "id": 9986,
+    "version": "",
+    "slot": "weapon",
+    "image": "Goblin testing spear #6.png",
+    "speed": 4,
+    "category": "Spear",
+    "bonuses": {
+      "str": 32,
+      "ranged_str": 0,
+      "magic_str": 0,
+      "prayer": 0
+    },
+    "offensive": {
+      "stab": 29,
+      "slash": 29,
+      "crush": 29,
+      "magic": 10,
+      "ranged": 0
+    },
+    "defensive": {
+      "stab": 0,
+      "slash": 0,
+      "crush": 0,
+      "magic": 0,
+      "ranged": 0
+    },
+    "isTwoHanded": false
+  },
+  {
     "name": "Gold amulet",
     "id": 1692,
     "weight": 0.007,
@@ -71796,6 +71886,36 @@
     "isTwoHanded": false
   },
   {
+    "name": "Gravebinder's wraps",
+    "id": 9995,
+    "version": "",
+    "slot": "hands",
+    "image": "Gravebinder's wraps.png",
+    "speed": 0,
+    "category": "",
+    "bonuses": {
+      "str": 0,
+      "ranged_str": 0,
+      "magic_str": 20,
+      "prayer": 2
+    },
+    "offensive": {
+      "stab": 0,
+      "slash": 0,
+      "crush": 0,
+      "magic": 7,
+      "ranged": -6
+    },
+    "defensive": {
+      "stab": 0,
+      "slash": 0,
+      "crush": 0,
+      "magic": 8,
+      "ranged": 0
+    },
+    "isTwoHanded": false
+  },
+  {
     "name": "Gravedigger boots",
     "id": 13286,
     "weight": 1,
@@ -74179,6 +74299,36 @@
       "crush": 10,
       "magic": -4,
       "ranged": 10
+    },
+    "isTwoHanded": false
+  },
+  {
+    "name": "Grumm's club",
+    "id": 9991,
+    "version": "",
+    "slot": "weapon",
+    "image": "Grumm's club.png",
+    "speed": 6,
+    "category": "Blunt",
+    "bonuses": {
+      "str": 86,
+      "ranged_str": 0,
+      "magic_str": 0,
+      "prayer": 0
+    },
+    "offensive": {
+      "stab": 70,
+      "slash": 0,
+      "crush": 55,
+      "magic": 0,
+      "ranged": 0
+    },
+    "defensive": {
+      "stab": 0,
+      "slash": 0,
+      "crush": 0,
+      "magic": 0,
+      "ranged": 0
     },
     "isTwoHanded": false
   },
@@ -77805,6 +77955,96 @@
       "slash": 0,
       "crush": 0,
       "magic": 0,
+      "ranged": 0
+    },
+    "isTwoHanded": false
+  },
+  {
+    "name": "Hexwood icon",
+    "id": 9992,
+    "version": "",
+    "slot": "neck",
+    "image": "Hexwood icon.png",
+    "speed": 0,
+    "category": "",
+    "bonuses": {
+      "str": 0,
+      "ranged_str": 0,
+      "magic_str": 20,
+      "prayer": 1
+    },
+    "offensive": {
+      "stab": 0,
+      "slash": 0,
+      "crush": 0,
+      "magic": 10,
+      "ranged": 0
+    },
+    "defensive": {
+      "stab": 0,
+      "slash": 0,
+      "crush": 0,
+      "magic": 4,
+      "ranged": 0
+    },
+    "isTwoHanded": false
+  },
+  {
+    "name": "Hexwood staff",
+    "id": 9994,
+    "version": "",
+    "slot": "weapon",
+    "image": "Hexwood staff.png",
+    "speed": 4,
+    "category": "Staff",
+    "bonuses": {
+      "str": 35,
+      "ranged_str": 0,
+      "magic_str": 50,
+      "prayer": 1
+    },
+    "offensive": {
+      "stab": 7,
+      "slash": -1,
+      "crush": 25,
+      "magic": 14,
+      "ranged": 0
+    },
+    "defensive": {
+      "stab": 2,
+      "slash": 3,
+      "crush": 1,
+      "magic": 10,
+      "ranged": 0
+    },
+    "isTwoHanded": false
+  },
+  {
+    "name": "Hexwood staff (e)",
+    "id": 9993,
+    "version": "",
+    "slot": "weapon",
+    "image": "Hexwood staff (e).png",
+    "speed": 4,
+    "category": "Staff",
+    "bonuses": {
+      "str": 35,
+      "ranged_str": 0,
+      "magic_str": 50,
+      "prayer": 1
+    },
+    "offensive": {
+      "stab": 7,
+      "slash": -1,
+      "crush": 25,
+      "magic": 14,
+      "ranged": 0
+    },
+    "defensive": {
+      "stab": 2,
+      "slash": 3,
+      "crush": 1,
+      "magic": 10,
       "ranged": 0
     },
     "isTwoHanded": false
@@ -92752,6 +92992,36 @@
     "isTwoHanded": false
   },
   {
+    "name": "Mire lord snelm",
+    "id": 9988,
+    "version": "",
+    "slot": "head",
+    "image": "Mire lord snelm.png",
+    "speed": 0,
+    "category": "",
+    "bonuses": {
+      "str": 2,
+      "ranged_str": 0,
+      "magic_str": 0,
+      "prayer": 0
+    },
+    "offensive": {
+      "stab": 0,
+      "slash": 0,
+      "crush": 0,
+      "magic": 0,
+      "ranged": 0
+    },
+    "defensive": {
+      "stab": 15,
+      "slash": 18,
+      "crush": 38,
+      "magic": 6,
+      "ranged": 34
+    },
+    "isTwoHanded": false
+  },
+  {
     "name": "Mirror shield",
     "id": 4156,
     "weight": 2.267,
@@ -105152,6 +105422,36 @@
     "isTwoHanded": false
   },
   {
+    "name": "Prismatic amulet",
+    "id": 9996,
+    "version": "",
+    "slot": "neck",
+    "image": "Prismatic amulet.png",
+    "speed": 0,
+    "category": "",
+    "bonuses": {
+      "str": 0,
+      "ranged_str": 0,
+      "magic_str": 0,
+      "prayer": 0
+    },
+    "offensive": {
+      "stab": 0,
+      "slash": 0,
+      "crush": 0,
+      "magic": 12,
+      "ranged": 0
+    },
+    "defensive": {
+      "stab": 0,
+      "slash": 0,
+      "crush": 0,
+      "magic": 0,
+      "ranged": 0
+    },
+    "isTwoHanded": false
+  },
+  {
     "name": "Prison uniform top",
     "id": 31353,
     "weight": 1,
@@ -111308,6 +111608,36 @@
       "stab": 0,
       "slash": 0,
       "crush": 0,
+      "magic": 0,
+      "ranged": 0
+    },
+    "defensive": {
+      "stab": 0,
+      "slash": 0,
+      "crush": 0,
+      "magic": 0,
+      "ranged": 0
+    },
+    "isTwoHanded": false
+  },
+  {
+    "name": "Ring of bashing",
+    "id": 9987,
+    "version": "",
+    "slot": "ring",
+    "image": "Ring of bashing.png",
+    "speed": 0,
+    "category": "",
+    "bonuses": {
+      "str": 1,
+      "ranged_str": 0,
+      "magic_str": 0,
+      "prayer": 0
+    },
+    "offensive": {
+      "stab": 3,
+      "slash": 3,
+      "crush": 3,
       "magic": 0,
       "ranged": 0
     },

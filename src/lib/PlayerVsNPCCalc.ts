@@ -328,7 +328,7 @@ export default class PlayerVsNPCCalc extends BaseCalc {
     if (this.opts.usingSpecialAttack) {
       if (this.isWearingGodsword()) {
         attackRoll = this.trackFactor(DetailKey.PLAYER_ACCURACY_SPEC, attackRoll, [2, 1]);
-      } else if (this.isWearingFang() || this.wearing(['Arkan blade', 'Granite hammer', 'Ripper claws'])) {
+      } else if (this.isWearingFang() || this.wearing(['Arkan blade', 'Granite hammer', 'Ripper claws', "Grumm's club", 'Goblin testing spear #6'])) {
         attackRoll = this.trackFactor(DetailKey.PLAYER_ACCURACY_SPEC, attackRoll, [3, 2]);
       } else if (this.wearing(['Elder maul', 'Dragon mace', 'Dragon sword', 'Dragon scimitar', 'Abyssal whip'])) {
         attackRoll = this.trackFactor(DetailKey.PLAYER_ACCURACY_SPEC, attackRoll, [5, 4]);
@@ -526,7 +526,7 @@ export default class PlayerVsNPCCalc extends BaseCalc {
 
       if (this.wearing(['Bandos godsword', 'Saradomin sword'])) {
         maxHit = this.trackFactor(DetailKey.MAX_HIT_SPEC, maxHit, [11, 10]);
-      } else if (this.wearing(['Armadyl godsword', 'Dragon sword', 'Dragon longsword', "Saradomin's blessed sword"])) {
+      } else if (this.wearing(['Armadyl godsword', 'Dragon sword', 'Dragon longsword', "Saradomin's blessed sword", 'Goblin testing spear #6'])) {
         maxHit = this.trackFactor(DetailKey.MAX_HIT_SPEC, maxHit, [5, 4]);
       } else if (this.wearing(['Dragon mace', 'Dragon warhammer', 'Arkan blade'])) {
         maxHit = this.trackFactor(DetailKey.MAX_HIT_SPEC, maxHit, [3, 2]);
@@ -972,7 +972,7 @@ export default class PlayerVsNPCCalc extends BaseCalc {
     if (spell) {
       maxHit = getSpellMaxHit(this.player);
       if (spell?.name === 'Magic Dart') {
-        if (this.wearing("Slayer's staff (e)") && this.isSlayerMonster() && buffs.onSlayerTask) {
+        if (this.wearing(["Slayer's staff (e)", 'Hexwood staff (e)']) && this.isSlayerMonster() && buffs.onSlayerTask) {
           maxHit = Math.trunc(13 + magicLevel / 6);
         } else {
           maxHit = Math.trunc(10 + magicLevel / 10);
@@ -1047,7 +1047,9 @@ export default class PlayerVsNPCCalc extends BaseCalc {
     if (this.isChargeSpellApplicable()) {
       maxHit += 10;
     }
-    if (this.hasMatchingElementalAmulet()) {
+    if (this.wearing('Prismatic amulet')) {
+      maxHit += 3;
+    } else if (this.hasMatchingElementalAmulet()) {
       maxHit += 2;
     }
 
@@ -1067,6 +1069,9 @@ export default class PlayerVsNPCCalc extends BaseCalc {
     } else if (this.wearing('Amulet of avarice') && this.monster.name.startsWith('Revenant')) {
       magicDmgBonus += buffs.forinthrySurge ? 350 : 200;
     } else if (this.isWearingImbuedBlackMask() && this.isSlayerMonster() && buffs.onSlayerTask) {
+      if (this.wearing(['Hexwood staff', 'Hexwood staff (e)'])) {
+        magicDmgBonus += 100;
+      }
       blackMaskBonus = true;
     }
 
@@ -1414,9 +1419,9 @@ export default class PlayerVsNPCCalc extends BaseCalc {
         ret = this.monster.attributes.includes(MonsterAttribute.DEMON) ? 5 : 1;
       } else if (this.wearing('Arkan blade') && !this.isImmuneToNormalBurns()) {
         ret = 10 * this.getHitChance();
-      } else if (this.wearing('Ripper claws')) {
+      } else if (this.wearing(['Ripper claws', "Grimm's club"])) {
         const acc = this.getHitChance();
-        const bleedChance = 1 - (1 - acc) ** 2;
+        const bleedChance = this.wearing('Ripper claws') ? 1 - (1 - acc) ** 2 : acc;
         ret = this.getBleedDamage() * bleedChance;
       }
     }
@@ -1502,7 +1507,7 @@ export default class PlayerVsNPCCalc extends BaseCalc {
         ret = this.monster.attributes.includes(MonsterAttribute.DEMON) ? 5 : 1;
       } else if (this.wearing('Arkan blade') && !this.isImmuneToNormalBurns()) {
         ret = 10;
-      } else if (this.wearing('Ripper claws')) {
+      } else if (this.wearing(['Ripper claws', "Grimm's club"])) {
         ret = this.getBleedDamage();
       }
     }

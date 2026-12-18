@@ -5,7 +5,9 @@ import { Monster } from '@/types/Monster';
 import {
   AttackDistribution, flatAddTransformer, HitDistribution, Hitsplat, WeightedHit,
 } from '@/lib/HitDist';
-import { ALWAYS_ACCURATE_MONSTERS, NPC_HARDCODED_MAX_HIT, SECONDS_PER_TICK } from '@/lib/constants';
+import {
+  ALWAYS_ACCURATE_MONSTERS, NPC_HARDCODED_MAX_HIT, SECONDS_PER_TICK, SNAIL_IDS,
+} from '@/lib/constants';
 import PlayerVsNPCCalc from '@/lib/PlayerVsNPCCalc';
 import { DetailKey } from '@/lib/CalcDetails';
 import { PrayerMap } from '@/enums/Prayer';
@@ -103,6 +105,10 @@ export default class NPCVsPlayerCalc extends BaseCalc {
 
     if (this.wearing('Rondache')) {
       dist = dist.transform(flatAddTransformer(-2), { transformInaccurate: false });
+    }
+
+    if (this.wearing('Mire lord snelm') && SNAIL_IDS.includes(this.monster.id)) {
+      dist = dist.transform(flatAddTransformer(-12), { transformInaccurate: false });
     }
 
     // There's some monsters that can hit through prayers, but let's worry about that later
